@@ -1,0 +1,42 @@
+# Domain-randomisation presets. reset(options={"preset": name}) picks one;
+# options={"randomize": {...}} overrides any sub-config for one episode.
+presets:
+  nominal:        {layout: r2s2r}
+  # Real2Sim2Real-matched: identical layout sampler + ranges (parity P2),
+  # R2S2R's own visual ranges, no physics randomisation.
+  r2s2r_matched:  {layout: r2s2r, visual: r2s2r}
+  # Training default: wider layouts + everything randomised.
+  train:          {layout: extended, physics: default, latency: default, visual: default,
+                   camera_jitter: default, image_noise: default}
+
+layout:
+  r2s2r: {}                                   # layout_random.json as shipped
+  extended: {jitter_along_m: 0.08, jitter_depth_m: 0.06, basket_yaw_deg: 30, swap_prob: 0.5}
+
+physics:
+  default:
+    object_friction: [0.3, 1.2]               # sliding friction per object
+    mass_scale: [0.7, 1.3]                    # +-30 %, inertia scaled alike
+    pad_friction: [0.8, 1.5]                  # gripper pads
+    actuator_gain_scale: [0.9, 1.1]           # per actuator, kp
+
+latency:
+  default: {ms: [0, 60]}                      # command latency, rounded to 20 ms control ticks
+
+visual:
+  r2s2r:
+    from_r2s2r: configs/visual_randomization.yaml
+    key_light_index: 1                        # scene's directional light
+    spot_light_index: 2
+  default:
+    from_r2s2r: configs/visual_randomization.yaml
+    key_light_index: 1
+    spot_light_index: 2
+    default_material: {brightness: [0.85, 1.15], channel_jitter: 0.06,
+                       specular: [0.0, 0.4], shininess: [0.0, 0.6]}
+
+camera_jitter:
+  default: {pos_m: 0.01, rot_deg: 1.0}
+
+image_noise:
+  default: {gaussian_std: [0.0, 4.0]}        # uint8 units, RGB only

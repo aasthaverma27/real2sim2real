@@ -1,0 +1,18 @@
+id: T5_handover
+description: Pick fruit X with one arm, hand it over to the other arm, place it in the basket with that arm.
+scene: new_table_env
+variables:
+  target: {choice: [mango, grapes, dragon_fruit, apple, kiwi]}
+present: ["{target}"]
+layout: {preset: r2s2r_matched}
+instructions:
+  - "pick up the {target} with one hand, pass it to the other hand and put it in the basket"
+  - "hand the {target} over to your other hand, then place it in the basket"
+  - "use both hands: pick up the {target}, transfer it to the other hand and drop it in the basket"
+success:
+  - "in({target}, basket)"
+  - "not_grasped({target})"
+  - "ever(grasped({target}, left))"
+  - "ever(grasped({target}, right))"
+max_sim_time_s: 90
+arms: [left, right]

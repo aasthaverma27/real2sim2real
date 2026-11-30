@@ -1,0 +1,8 @@
+# G1 + Dex3-1 (both arms) with the thumb-index pinch preset, GR00T-WBC base, shoe-packing scene.
+extends: g1_dex3_wbc.yaml
+scene: scenes/shoe_table_env.yaml
+grippers: {left: grippers/dex3_pinch.yaml, right: grippers/dex3_pinch.yaml}
+physics:
+  # object contact model of Sudhir's shoe scene (physics_v2): elliptic cone, impratio 10
+  cone: elliptic
+  impratio: 10

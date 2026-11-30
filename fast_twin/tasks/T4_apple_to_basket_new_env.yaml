@@ -1,0 +1,15 @@
+id: T4_apple_to_basket_new_env
+description: Apple on the round table -> basket (new_env, R2S2R TableRandomizer layout).
+scene: new_env
+variables:
+  target: {choice: [apple]}
+layout: {preset: r2s2r_matched}
+instructions:
+  - "pick up the apple and place it in the basket"
+  - "put the red apple in the basket"
+  - "place the apple into the basket"
+success:
+  - "in({target}, basket)"
+  - "not_grasped({target})"
+max_sim_time_s: 60
+arms: [left, right]

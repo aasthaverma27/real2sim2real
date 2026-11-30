@@ -1,0 +1,24 @@
+name: new_table_env
+r2s2r_scene: scenes/new_table_env       # relative to the Real2Sim2Real root
+mjcf: mujoco/wbc/scene_wbc.xml
+layout: layout_random.json
+spawn_pose: spawn_pose.json
+# Object registry: stable ids (= Real2Sim2Real objN index), semantics, aliases.
+objects:
+  - {id: 0, body: rs_obj0_white_table, name: table, category: furniture, color: white,
+     aliases: [white table, the table], role: support, static: true}
+  - {id: 2, body: rs_obj2_brown_basket, name: basket, category: container, color: brown,
+     aliases: [brown basket, the basket, woven basket], role: container}
+  - {id: 3, body: rs_obj3_plate, name: plate, category: container, color: white,
+     aliases: [the plate, dish], role: support}
+  - {id: 4, body: rs_obj4_mango, name: mango, category: fruit, color: yellow, aliases: [the mango]}
+  - {id: 5, body: rs_obj5_grapes, name: grapes, category: fruit, color: green, aliases: [the grapes, bunch of grapes, grape]}
+  - {id: 6, body: rs_obj6_dragon_fruit, name: dragon_fruit, category: fruit, color: pink,
+     aliases: [dragon fruit, dragon-fruit, the dragon fruit, pitaya]}
+  - {id: 7, body: rs_obj7_blue_octopus, name: blue_octopus, category: toy, color: blue, aliases: [blue octopus, the blue octopus]}
+  - {id: 8, body: rs_obj8_pink_octopus, name: pink_octopus, category: toy, color: pink, aliases: [pink octopus, the pink octopus]}
+  - {id: 9, body: rs_obj9_unicorn, name: unicorn, category: toy, color: white, aliases: [the unicorn, unicorn toy]}
+  - {id: 10, body: rs_obj10_apple, name: apple, category: fruit, color: red, aliases: [the apple, red apple]}
+  - {id: 11, body: rs_obj11_kiwi, name: kiwi, category: fruit, color: brown, aliases: [the kiwi, kiwi fruit]}
+# Predicate geometry (container interior / support surface) is measured from the
+# collision meshes at load time; tolerances are in configs/predicates.yaml.

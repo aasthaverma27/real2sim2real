@@ -1,0 +1,20 @@
+name: new_env
+r2s2r_scene: scenes/new_env
+mjcf: mujoco/wbc/scene_wbc.xml
+# new_env ships no spawn_pose.json: use the WBC rest pose measured in new_table_env
+# (same robot, same controller); no lateral jitter, as in R2S2R for this scene.
+spawn_pose: ../new_table_env/spawn_pose.json
+spawn_lateral_jitter_m: 0.0
+# R2S2R uses TableRandomizer here (run_mujoco_wbc_sim.py defaults).
+table_layout:
+  table: obj0_round_wooden_table
+  objects: [apple, basket]
+  reach: [0.18, 0.45]
+  reach_overrides: {apple: [0.16, 0.40]}
+  sector: [-80.0, 45.0]
+objects:
+  - {id: 0, body: rs_obj0_round_wooden_table, name: table, category: furniture, color: brown,
+     aliases: [round table, wooden table, the table], role: support, static: true}
+  - {id: 1, body: rs_obj1_red_apple, name: apple, category: fruit, color: red, aliases: [the apple, red apple]}
+  - {id: 2, body: rs_obj2_woven_brown_basket, name: basket, category: container, color: brown,
+     aliases: [brown basket, the basket, woven basket], role: container}

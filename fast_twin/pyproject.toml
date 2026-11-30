@@ -1,0 +1,25 @@
+[project]
+name = "fast-twin"
+version = "0.1.0"
+description = "Headless, parallel MuJoCo twin of the Real2Sim2Real G1 setup with swappable grippers"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "mujoco==3.12.0",          # same as Real2Sim2Real
+  "numpy>=1.26",
+  "pyyaml>=6",
+  "msgpack>=1.0",
+  "pyzmq>=25",
+  "opencv-python-headless>=4.9",
+]
+[project.optional-dependencies]
+dev = ["pytest>=8", "trimesh>=4"]
+wbc = ["onnxruntime>=1.18"]          # base_mode: wbc and parity test P4
+
+[tool.setuptools.packages.find]
+include = ["fast_twin*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not slow'"
+markers = ["slow: long-running parity tests (P4); run with -m slow"]

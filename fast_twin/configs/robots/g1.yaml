@@ -1,0 +1,92 @@
+# Robot description: everything G1-specific lives here. The core simulator reads
+# this file and is otherwise robot-agnostic (see docs/add_a_robot.md).
+name: g1
+# The robot body tree is taken from the scene MJCF (Real2Sim2Real's scene_wbc.xml
+# already contains the G1 with its CAD camera rig), so kinematics, inertias and
+# camera mounts are Real2Sim2Real's by construction.
+root_body: pelvis
+free_joint: floating_base_joint          # removed: the base is welded in place
+# Fixed base pose. xy/yaw default to the scene's spawn pose; z is the pelvis
+# height. 0.793 is the scene spawn height; see docs/known_limitations.md.
+base_pose:
+  # measured: the pose Real2Sim2Real's whole-body controller actually stands in
+  # (GR00T balance net, run in R2S2R's own run_wbc.py loop; per scene, measured by
+  # scripts/measure_wbc_stance.py): pelvis pose + leg/waist angles. The pelvis is
+  # 4.7 cm lower and 8 cm further back than the scene's spawn pose, and the waist
+  # pitches 4 deg forward. `source: scene` = the MJCF spawn pose with the stance below.
+  source: measured
+  file: robots/g1_wbc_stance_measured.json
+  z: null                                # override pelvis height (m) or null
+# Joints that are welded at a fixed angle (legs, waist). Angle in rad; joints of
+# the robot not listed here and not in `arms` / gripper are welded at 0.
+frozen_joints:
+  left_hip_pitch_joint: -0.1
+  left_knee_joint: 0.3
+  left_ankle_pitch_joint: -0.2
+  right_hip_pitch_joint: -0.1
+  right_knee_joint: 0.3
+  right_ankle_pitch_joint: -0.2
+  waist_yaw_joint: 0.0
+  waist_roll_joint: 0.0
+  waist_pitch_joint: 0.0
+freeze_regex: ["_hip_", "_knee_", "_ankle_", "^waist_"]
+arms:
+  left:
+    joints: [left_shoulder_pitch_joint, left_shoulder_roll_joint, left_shoulder_yaw_joint,
+             left_elbow_joint, left_wrist_roll_joint, left_wrist_pitch_joint, left_wrist_yaw_joint]
+    attach_link: left_wrist_yaw_link
+    # Default end-effector content of the scene MJCF on this link (the Dex3
+    # hand). Grippers other than dex3 strip it.
+    default_hand:
+      bodies: [left_hand_thumb_0_link, left_hand_middle_0_link, left_hand_index_0_link]
+      cameras: [ego_view_left_mono]
+      wrist_camera: ego_view_left_mono       # Real2Sim2Real CAD wrist-camera mount
+      wrist_rig_mesh_prefix: cad_            # CAD camera ring/mount meshes on the wrist link
+      geom_meshes_keep: [left_wrist_yaw_link]
+      # bare wrist_yaw_link inertial (no palm), Unitree g1_29dof_mode_15_with_dex1_1.urdf
+      bare_inertial: {pos: [0.02200381568, 0.00049485096, 0.00053861123], mass: 0.08457647,
+                      fullinertia: [4.929128828e-05, 5.973338134e-05, 3.928083826e-05,
+                                    -4.5735494e-07, 4.45867591e-06, 4.3217198e-07]}
+  right:
+    joints: [right_shoulder_pitch_joint, right_shoulder_roll_joint, right_shoulder_yaw_joint,
+             right_elbow_joint, right_wrist_roll_joint, right_wrist_pitch_joint, right_wrist_yaw_joint]
+    attach_link: right_wrist_yaw_link
+    default_hand:
+      bodies: [right_hand_thumb_0_link, right_hand_middle_0_link, right_hand_index_0_link]
+      cameras: [ego_view_right_mono]
+      wrist_camera: ego_view_right_mono       # Real2Sim2Real CAD wrist-camera mount
+      wrist_rig_mesh_prefix: cad_            # CAD camera ring/mount meshes on the wrist link
+      geom_meshes_keep: [right_wrist_yaw_link]
+      bare_inertial: {pos: [0.02200381568, -0.00049485096, 0.00053861123], mass: 0.08457647,
+                      fullinertia: [4.929128828e-05, 5.973338134e-05, 3.928083826e-05,
+                                    4.5735494e-07, 4.45867591e-06, -4.3217198e-07]}
+# Real-robot order of the 14 arm joints (unitree_IL_lerobot G1_DEX1_CONFIG / R2S2R).
+arm_order: [left, right]
+# Arm PD gains: GR00T-WBC values from Real2Sim2Real configs/robots/g1_cad.yaml
+# (wbc.kp / wbc.kd, arm entries), per arm in joint order.
+arm_kp: [100, 100, 40, 40, 20, 20, 20]
+arm_kd: [5, 5, 2, 2, 2, 2, 2]
+# Fraction of the arm (+gripper) weight cancelled by feed-forward gravity
+# compensation (1.0 = ideal). Fitted later against WBC step responses.
+# GR00T-WBC sends zero feed-forward torque to the arms
+# (enable_gravity_compensation: False in decoupled_wbc configs.py; R2S2R's
+# run_wbc.py and the DDS bridge apply tau = kp (q* - q) - kd qd): arms sag under
+# gravity exactly like the real robot (elbow -0.417 for a -0.5 target).
+gravcomp: 0.0
+# Home pose: Real2Sim2Real scenes/<scene>/spawn_pose.json (joints + lateral jitter).
+home_from_scene_spawn_pose: true
+cameras:
+  rename: {elp_left: head_left, elp_right: head_right, head_pinhole: head_pinhole}
+base_frame_body: pelvis
+# Body pairs whose contacts are ignored: the torso collision geom is a convex hull
+# that swallows the shoulder links over most of their range, and the wrist roll /
+# yaw meshes overlap through the short pitch link. Neither is a real collision.
+contact_exclude:
+  - [torso_link, left_shoulder_pitch_link]
+  - [torso_link, left_shoulder_roll_link]
+  - [torso_link, left_shoulder_yaw_link]
+  - [torso_link, right_shoulder_pitch_link]
+  - [torso_link, right_shoulder_roll_link]
+  - [torso_link, right_shoulder_yaw_link]
+  - [left_wrist_roll_link, left_wrist_yaw_link]
+  - [right_wrist_roll_link, right_wrist_yaw_link]

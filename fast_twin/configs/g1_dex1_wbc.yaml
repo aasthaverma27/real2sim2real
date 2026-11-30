@@ -1,0 +1,6 @@
+# G1 + Dex1-1 with the GR00T whole-body balance controller in the loop:
+# floating base, legs + waist driven by NVIDIA's balance net exactly as in
+# Real2Sim2Real / on the real robot. Slower than the fixed base; matches the
+# torso sway and the base's yielding under contact. Needs onnxruntime + the ONNX nets.
+extends: g1_dex1.yaml
+robot: {base_mode: wbc}

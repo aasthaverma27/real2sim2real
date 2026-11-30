@@ -1,0 +1,56 @@
+# Unitree Dex1-1 two-finger parallel gripper.
+# Source: Unitree official URDF unitree_ros robots/g1_description/
+#   g1_29dof_mode_15_with_dex1_1.urdf (BSD-3) - geometry, inertias, joint limits.
+# Wrist-camera mount: unitree_ros robots/dexterous_hand_description/dex1_1/dex1_1.urdf
+#   ("Camera" link). FLAG: not measured on the owner's robot.
+type: dex1_1
+mesh_dir: assets/grippers/dex1_1/meshes
+mount: {pos: [0.0415, 0.0, 0.0], quat: [1, 0, 0, 0]}     # in <arm>_wrist_yaw_link
+base:
+  inertial: {pos: [0.043853, -0.0001306, 1.4003e-05], mass: 0.19138,
+             fullinertia: [7.4842e-05, 5.861e-05, 3.9364e-05, 1.6252e-07, -8.0516e-09, -3.5931e-08]}
+  visual_mesh: Dex1_base_link.STL
+  collision_box: {pos: [0.0347, 0, 0], size: [0.0347, 0.029, 0.031]}   # half sizes
+fingers:
+  - joint: finger_joint_1
+    mesh: Dex1_finger_link_1.STL
+    pad_mesh: dex1_col_1.stl
+    axis: [0, -1, 0]
+    inertial: {pos: [0.073453, -0.011173, 0.0086355], mass: 0.086783,
+               fullinertia: [2.5583e-05, 1.4549e-05, 3.6013e-05, 5.1557e-07, -6.3178e-07, 7.8542e-08]}
+  - joint: finger_joint_2
+    mesh: Dex1_finger_link_2.STL
+    pad_mesh: dex1_col_2.stl
+    axis: [0, 1, 0]
+    inertial: {pos: [0.073453, 0.011173, -0.0086355], mass: 0.086783,
+               fullinertia: [2.5583e-05, 1.4549e-05, 3.6013e-05, -5.1557e-07, 6.3178e-07, 7.8542e-08]}
+# Joint range per finger (m). Positive = open. Pad gap = gap_at_zero + 2 q.
+range: [-0.02, 0.0245]           # 44.5 mm per finger, ~89 mm total stroke
+gap_at_zero: 0.0458              # inner pad faces at |y| = 0.0229 when q = 0
+joint: {armature: 0.01, damping: 1.0, frictionloss: 0.0}
+actuator:
+  kp: 3000.0                     # N/m on the finger position
+  kv: 20.0
+  force_limit: 120.0             # N (Unitree spec: grip force 5-120 N)
+  speed: 0.2                     # m/s per finger setpoint slew (URDF velocity 0.2)
+pads:
+  friction: [1.0, 0.02, 0.001]
+  condim: 4
+  solref: [0.01, 1.0]
+  solimp: [0.95, 0.99, 0.001, 0.5, 2]
+# TCP: centre of the pads; approach axis +x (out of the fingers), closing axis y.
+tcp: {pos: [0.11, 0.0, 0.0], quat: [1, 0, 0, 0]}
+grasp:
+  min_width: 0.008               # opening must exceed this to count as a grasp (m)
+# Native command (real robot rt/dex1/{left,right}/cmd): binary 0/1 position space.
+# u = (native - closed) / (open - closed). 1 = open, 0 = closed (owner-confirmed default).
+native: {open: 1.0, closed: 0.0, binary: true}
+wrist_camera:
+  # Owner decision 2026-11-19: use the camera already mounted on the robot in
+  # Real2Sim2Real (CAD wrist mount on <arm>_wrist_yaw_link, hand_*.yaml intrinsics),
+  # not the Dex1-1 URDF camera. source: gripper switches to the URDF mount below.
+  source: robot
+  name: wrist                    # -> wrist_left / wrist_right
+  link_pos: [0.068743, 0.0, 0.047476]      # (source: gripper) Dex1-1 URDF Camera link
+  link_rpy: [1.5708, 0.5236, 0.0]
+  visual_mesh: Dex1_Camera.STL

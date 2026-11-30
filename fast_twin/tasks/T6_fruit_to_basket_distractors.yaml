@@ -1,0 +1,20 @@
+id: T6_fruit_to_basket_distractors
+description: T1 with 3-5 non-target fruits present as distractors.
+scene: new_table_env
+variables:
+  target: {choice: [mango, grapes, dragon_fruit, apple, kiwi, blue_octopus, pink_octopus]}
+distractors:
+  from: [mango, grapes, dragon_fruit, apple, kiwi, blue_octopus, pink_octopus, unicorn]
+  count: [3, 5]
+present: ["{target}"]                 # + sampled distractors
+layout: {preset: r2s2r_matched}
+instructions:
+  - "pick up the {target} and place it in the basket"
+  - "put the {target} in the basket"
+  - "find the {target} and put it into the basket"
+  - "only the {target} goes in the basket"
+success:
+  - "in({target}, basket)"
+  - "not_grasped({target})"
+max_sim_time_s: 60
+arms: [left, right]

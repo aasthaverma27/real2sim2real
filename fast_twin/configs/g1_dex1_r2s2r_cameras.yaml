@@ -1,0 +1,4 @@
+# Same as g1_dex1.yaml but with Real2Sim2Real's own camera model (fovy pinhole at
+# the published resolution, resized to 640x480) instead of the measured calibration.
+extends: g1_dex1.yaml
+render: {intrinsics: r2s2r_fovy}

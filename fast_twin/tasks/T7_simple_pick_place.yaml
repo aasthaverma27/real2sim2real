@@ -1,0 +1,22 @@
+id: T7_simple_pick_place
+description: >
+  First real-lab task (owner, 2026-11-20): simple pick and place. One object starts
+  on the table; pick it up and put it in the basket or on the plate (sampled).
+scene: new_table_env
+variables:
+  target: {choice: [mango, grapes, apple, kiwi, dragon_fruit, blue_octopus, pink_octopus]}
+  dest:   {choice: [basket, plate]}
+present: []                               # nothing on the plate
+table_items: ["{target}"]                 # the object starts on the table
+table_region: {fwd: [0.22, 0.38], left: [-0.30, 0.30]}   # robot frame (m); R2S2R apple reach <= 0.40 m
+layout: {preset: r2s2r_matched}
+instructions:
+  - "pick up the {target} and put it in the {dest}"
+  - "place the {target} on the {dest}"
+  - "move the {target} to the {dest}"
+  - "pick the {target} and place it into the {dest}"
+success:
+  - "in({target}, {dest})"                # in() on a support (plate) means on()
+  - "not_grasped({target})"
+max_sim_time_s: 60
+arms: [left, right]

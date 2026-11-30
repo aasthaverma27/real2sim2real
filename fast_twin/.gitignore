@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+MUJOCO_LOG.TXT
+third_party/
+.env.wbc
+runs/
+dev/out/
+runs/
+dev/out/
+web/
+assets/shoe/*.obj
+assets/shoe/*.png
+assets/shoe/shoe_objects.xml

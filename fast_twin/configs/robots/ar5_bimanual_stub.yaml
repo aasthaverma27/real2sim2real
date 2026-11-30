@@ -1,0 +1,37 @@
+# STUB: how a second robot (ROKAE AR5 bimanual, 2 x 7-DoF) plugs in. Not a working
+# config yet (stretch goal): it needs a scene MJCF that contains the robot.
+#
+# Fast Twin takes the robot body tree from the scene MJCF (as it does for the G1 in
+# Real2Sim2Real's scene_wbc.xml), so adding a robot = (1) a scene MJCF with the
+# robot in it, (2) this file, (3) a top-level config. No code changes.
+#   (1) convert ROKAE's official ROS 2 Humble AR5 URDFs (Apache-2.0) to MJCF and
+#       merge them into a room, e.g. with Real2Sim2Real's scripts/add_robot.py;
+#   (2) fill in the names below;   (3) configs/ar5_parallel.yaml:
+#         robot: robots/ar5_bimanual.yaml
+#         scene: scenes/<your_scene>.yaml
+#         grippers: {left: grippers/parallel_generic.yaml, right: grippers/parallel_generic.yaml}
+name: rokae_ar5_bimanual
+root_body: ar5_mount                       # the fixed body both arms hang from
+free_joint: null                           # bolted down: nothing to weld
+base_pose: {source: scene}
+frozen_joints: {}
+freeze_regex: []
+arms:
+  left:
+    joints: [left_joint_1, left_joint_2, left_joint_3, left_joint_4, left_joint_5, left_joint_6, left_joint_7]
+    attach_link: left_link_7               # flange: the gripper mounts here
+    default_hand: {bodies: [], cameras: [], geom_meshes_keep: [left_link_7]}
+  right:
+    joints: [right_joint_1, right_joint_2, right_joint_3, right_joint_4, right_joint_5, right_joint_6, right_joint_7]
+    attach_link: right_link_7
+    default_hand: {bodies: [], cameras: [], geom_meshes_keep: [right_link_7]}
+arm_order: [left, right]
+# AR5: 7-DoF, 683 mm reach, 5 kg payload. Gains are placeholders: fit them with
+# scripts/fit_tracking.py against the real arm or its vendor simulator.
+arm_kp: [400, 400, 300, 300, 100, 100, 50]
+arm_kd: [20, 20, 15, 15, 5, 5, 2]
+gravcomp: 1.0                              # industrial arms usually compensate gravity
+home_from_scene_spawn_pose: false
+cameras: {rename: {}}
+base_frame_body: ar5_mount
+contact_exclude: []

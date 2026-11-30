@@ -1,0 +1,3 @@
+# G1 + Dex3-1 on both arms (Real2Sim2Real's own hands). Native layout: 28-D.
+extends: g1_dex1.yaml
+grippers: {left: grippers/dex3.yaml, right: grippers/dex3.yaml}

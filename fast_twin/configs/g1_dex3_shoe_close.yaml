@@ -1,0 +1,6 @@
+# As g1_dex3_shoe.yaml, robot standing 2.5 cm closer to the table (pelvis moved 2.5 cm along its forward axis from the
+# measured WBC stance; the measured pelvis yaw is -3.8 deg). Objects are placed relative to the table (G1SHOE_CLOSER=0.025).
+extends: g1_dex3_shoe.yaml
+robot:
+  base_pose:
+    pos: [0.15646, -0.05402, 0.74567]

@@ -1,0 +1,20 @@
+id: T3_two_fruits_ordered
+description: Put two named fruits into the basket, in the specified order (new_table_env).
+scene: new_table_env
+variables:
+  first:  {choice: [mango, grapes, apple, kiwi, blue_octopus, pink_octopus]}
+  second: {choice: [mango, grapes, apple, kiwi, blue_octopus, pink_octopus]}   # distinct from first
+present: ["{first}", "{second}"]
+layout: {preset: r2s2r_matched}
+instructions:
+  - "put the {first} in the basket, then the {second}"
+  - "first place the {first} into the basket and after that the {second}"
+  - "pick up the {first} and put it in the basket, then do the same with the {second}"
+success:
+  - "in({first}, basket)"
+  - "in({second}, basket)"
+  - "not_grasped({first})"
+  - "not_grasped({second})"
+  - "before(in({first}, basket), in({second}, basket))"
+max_sim_time_s: 120
+arms: [left, right]

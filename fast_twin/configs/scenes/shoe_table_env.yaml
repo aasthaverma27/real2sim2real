@@ -1,0 +1,20 @@
+# R2S2R new_table_env (room, table, cameras, measured WBC stance) with the fruit
+# items removed and Sudhir's shoe pair (v1) + shoe box (umi_box_v2) attached.
+# Object poses are set at reset by the shoe task (reset option object_poses).
+name: shoe_table_env
+r2s2r_scene: scenes/new_table_env
+mjcf: mujoco/wbc/scene_wbc.xml
+stance_from: new_table_env
+spawn_pose: spawn_pose.json
+delete_bodies: [rs_obj2_brown_basket, rs_obj3_plate, rs_obj4_mango, rs_obj5_grapes, rs_obj6_dragon_fruit,
+                rs_obj7_blue_octopus, rs_obj8_pink_octopus, rs_obj9_unicorn, rs_obj10_apple, rs_obj11_kiwi]
+extra_mjcf: [../assets/shoe/shoe_objects.xml]
+objects:
+  - {id: 0, body: rs_obj0_white_table, name: table, category: furniture, color: white,
+     aliases: [white table, the table], role: support, static: true}
+  - {id: 20, body: umi_box_v2, name: box, category: container, color: white,
+     aliases: [shoe box, the box, the shoe box], role: container}
+  - {id: 21, body: umi_sneaker_L_v1, name: left_shoe, category: shoe, color: white,
+     aliases: [left shoe, the left shoe, left sneaker]}
+  - {id: 22, body: umi_sneaker_R_v1, name: right_shoe, category: shoe, color: white,
+     aliases: [right shoe, the right shoe, right sneaker]}

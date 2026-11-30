@@ -1,0 +1,40 @@
+# Default Fast Twin config: G1 upper body + Dex1-1 on both arms, new_table_env.
+robot: robots/g1.yaml
+scene: scenes/new_table_env.yaml
+grippers: {left: grippers/dex1_1.yaml, right: grippers/dex1_1.yaml}
+predicates: predicates.yaml
+physics:
+  timestep: 0.002                  # Real2Sim2Real scene_wbc.xml
+  integrator: euler                # Real2Sim2Real scene_wbc.xml
+  # Friction cone = Real2Sim2Real's (pyramidal, impratio 1): parity test P4 showed
+  # the elliptic/impratio-10 cone alone moves contact trajectories by up to 5 cm vs
+  # R2S2R, the only simulator validated against the real robot. Elliptic remains
+  # available (cone: elliptic, impratio: 10) and grasps a little more robustly.
+  cone: pyramidal
+  impratio: 1
+  sleep: true                      # island sleeping for resting objects (big speedup)
+  sleep_tolerance: 0.01            # MuJoCo default 1e-3 never lets multi-hull objects sleep (contact micro-jitter)
+  control_hz: 50                   # target interpolator / PD setpoint update rate
+  settle_s: 0.3                    # physics run after reset so objects come to rest
+tracking:
+  profile: linear                  # linear (= GR00T-WBC upper-body interpolation) | minjerk | step
+  lag_tau_s: 0.0                   # first-order lag on the PD setpoint (0 = off)
+  max_rate_rad_s: null             # per-joint setpoint rate limit (null = off)
+  reached_tol_rad: 0.10           # |q - target|; arms sag under gravity like the real G1
+  compensate_sag: false            # true: add static gravity offset to targets (real-robot-compatible)
+  collision_abort_force_n: 30.0    # robot vs static-environment / self contact force
+  limit_margin_rad: 0.0
+cameras:
+  # intrinsics from Real2Sim2Real calib/*.yaml (measured). Rendered directly at
+  # `resolution` with the anisotropic focal the VLA client's resize produces.
+  # fovy: the R2S2R scene camera's fovy (used by intrinsics: r2s2r_fovy, = R2S2R's
+  # own camera model: square-pixel pinhole at the published resolution, resized).
+  head_left:    {calib: stereo_left.yaml,  resolution: [640, 480], fovy: 53.35}
+  head_right:   {calib: stereo_right.yaml, resolution: [640, 480], fovy: 53.35}
+  head_pinhole: {calib: stereo_left.yaml,  resolution: [640, 480], fovy: 53.35}
+  wrist_left:   {calib: hand_left.yaml,    resolution: [640, 480], fovy: 63.34}
+  wrist_right:  {calib: hand_right.yaml,   resolution: [640, 480], fovy: 63.34}
+render:
+  default_cameras: [head_left, head_right, wrist_left, wrist_right]
+  default_modes: [rgb, depth, seg]
+  intrinsics: calib                # calib | r2s2r_fovy

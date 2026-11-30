@@ -1,0 +1,8 @@
+# Tolerances for success predicates (all metres / degrees / seconds).
+in:        {xy_margin: 0.005, z_below: 0.01, z_above_rim: 0.02, require_not_grasped: true}
+"on":      {xy_margin: 0.0, z_above_top: 0.03, require_not_grasped: true}
+lifted:    {default_h_cm: 5.0}
+upright:   {max_tilt_deg: 30.0}
+near:      {default_d: 0.10}
+left_of:   {margin: 0.0}           # robot base frame (+y = robot's left)
+events:    {stable_ticks: 5}        # control ticks a predicate must hold to count as an event

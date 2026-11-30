@@ -1,0 +1,3 @@
+# G1 + Dex3 with the thumb vs index+middle grip, shoe scene.
+extends: g1_dex3_shoe.yaml
+grippers: {left: grippers/dex3_tripod.yaml, right: grippers/dex3_tripod.yaml}

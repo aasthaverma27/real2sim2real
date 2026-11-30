@@ -1,0 +1,94 @@
+{
+ "new_table_env": {
+  "pelvis_pos": [
+   0.13151,
+   -0.05236,
+   0.74567
+  ],
+  "pelvis_quat": [
+   0.999448,
+   0.001349,
+   -0.002859,
+   -0.033061
+  ],
+  "joints": {
+   "left_hip_pitch_joint": -0.41511,
+   "left_hip_roll_joint": 0.03375,
+   "left_hip_yaw_joint": 0.03057,
+   "left_knee_joint": 0.74639,
+   "left_ankle_pitch_joint": -0.32567,
+   "left_ankle_roll_joint": -0.01152,
+   "right_hip_pitch_joint": -0.41994,
+   "right_hip_roll_joint": -0.03009,
+   "right_hip_yaw_joint": -0.02909,
+   "right_knee_joint": 0.75189,
+   "right_ankle_pitch_joint": -0.32672,
+   "right_ankle_roll_joint": 0.00385,
+   "waist_yaw_joint": 0.00108,
+   "waist_roll_joint": -0.01032,
+   "waist_pitch_joint": 0.06965
+  },
+  "arm_rest_q": [
+   0.0304,
+   -0.00169,
+   0.00077,
+   -0.41704,
+   0.00187,
+   0.0589,
+   -0.0002,
+   0.03025,
+   0.00222,
+   0.00051,
+   -0.41708,
+   -0.00184,
+   0.05884,
+   0.00074
+  ]
+ },
+ "new_env": {
+  "pelvis_pos": [
+   0.12719,
+   -0.05201,
+   0.74487
+  ],
+  "pelvis_quat": [
+   0.99947,
+   0.00271,
+   -0.017024,
+   -0.02763
+  ],
+  "joints": {
+   "left_hip_pitch_joint": -0.3919,
+   "left_hip_roll_joint": 0.02807,
+   "left_hip_yaw_joint": 0.0325,
+   "left_knee_joint": 0.74801,
+   "left_ankle_pitch_joint": -0.32335,
+   "left_ankle_roll_joint": -0.00806,
+   "right_hip_pitch_joint": -0.39602,
+   "right_hip_roll_joint": -0.03828,
+   "right_hip_yaw_joint": -0.03219,
+   "right_knee_joint": 0.76133,
+   "right_ankle_pitch_joint": -0.33263,
+   "right_ankle_roll_joint": 0.00494,
+   "waist_yaw_joint": 0.00174,
+   "waist_roll_joint": 0.01319,
+   "waist_pitch_joint": 0.04865
+  },
+  "arm_rest_q": [
+   -0.00163,
+   -0.00166,
+   -0.00274,
+   -0.0139,
+   0.00288,
+   -0.04408,
+   -0.00255,
+   0.03217,
+   0.00096,
+   -0.00245,
+   0.08093,
+   -0.00128,
+   0.05686,
+   -0.0017
+  ]
+ }
+}

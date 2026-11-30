@@ -1,0 +1,28 @@
+# Unitree Dex3-1 with a thumb-index PINCH preset (owner request 2026-11-29).
+# Fitted by dev/pinch_fit.py: 'touch' = thumb and index pads touching, 'open' = largest pad gap
+# (93.6 mm) with the pad midpoint within 6 mm of the touch point; 'closed' = 35% of the
+# open->touch travel past touch (squeeze; the PD presses with what it can, capped at 1.4 Nm).
+# The middle finger stays curled. u: 1 = open, 0 = closed (squeeze). Left = mirror of right.
+type: dex3
+hands:
+  left:
+    joints: [thumb_0, thumb_1, thumb_2, middle_0, middle_1, index_0, index_1]
+    open: [-0.2204, 0.1397, 0.3703, -1.45, -1.6, -0.2083, -0.8806]
+    closed: [-0.2204, 1.047, 0, -1.45, -1.6, -1.571, 0]
+    touch: [-0.2204, 0.8535, 0.0481, -1.45, -1.6, -1.2259, -0.2242]
+  right:
+    joints: [thumb_0, thumb_1, thumb_2, index_0, index_1, middle_0, middle_1]
+    open: [-0.2204, -0.1397, -0.3703, 0.2083, 0.8806, 1.45, 1.6]
+    closed: [-0.2204, -1.047, 0, 1.571, 0, 1.45, 1.6]
+    touch: [-0.2204, -0.8535, -0.0481, 1.2259, 0.2242, 1.45, 1.6]
+actuator: {kp: 2.0, kv: 0.1, speed: 6.0}          # R2S2R hand_kp/hand_kd
+# TCP = pad contact point of the touch pose, in <arm>_wrist_yaw_link. x = approach, y = closing (thumb -> index).
+tcp:
+  left: {pos: [0.134, -0.0735, 0.0204], x: [0.6038, -0.7894, 0.1107], y: [0.7866, 0.6126, 0.0776]}
+  right: {pos: [0.134, 0.0735, 0.0204], x: [0.6038, 0.7894, 0.1107], y: [0.7866, -0.6126, 0.0776]}
+# grasp detection: thumb distal vs index distal pads
+pads: [[thumb_1, thumb_2], [index_0, index_1]]
+# fingertip pads: torsional friction (soft rubber pads); MODELLING ASSUMPTION, the source model has condim 3
+pad_contact: {condim: 4, friction: [1.0, 0.005, 0.0001]}
+grasp: {min_width: 0.0}
+wrist_camera: {source: robot, name: wrist}

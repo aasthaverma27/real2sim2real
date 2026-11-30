@@ -1,0 +1,19 @@
+id: T2_fruit_to_plate
+description: Pick fruit X from the table and place it on the plate (new_table_env).
+scene: new_table_env
+variables:
+  target: {choice: [mango, grapes, dragon_fruit, apple, kiwi, blue_octopus, pink_octopus]}
+present: []                          # plate starts empty
+table_items: ["{target}"]            # target starts on the table, off the plate
+table_region: {fwd: [0.22, 0.38], left: [-0.30, 0.30]}   # robot frame (m); R2S2R apple reach <= 0.40 m
+layout: {preset: r2s2r_matched}
+instructions:
+  - "pick up the {target} and place it on the plate"
+  - "put the {target} on the plate"
+  - "place the {target} onto the plate"
+  - "move the {target} from the table to the plate"
+success:
+  - "on({target}, plate)"
+  - "not_grasped({target})"
+max_sim_time_s: 60
+arms: [left, right]

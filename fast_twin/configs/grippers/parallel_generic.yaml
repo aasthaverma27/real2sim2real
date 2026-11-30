@@ -1,0 +1,19 @@
+# Generic parallel-jaw gripper template. Copy and edit for a new gripper
+# (e.g. the ROKAE AR5 gripper): no code change needed.
+type: parallel
+mount: {pos: [0.0415, 0.0, 0.0], quat: [1, 0, 0, 0]}    # in the arm's attach link
+stroke: 0.085            # total opening (m)
+min_gap: 0.0             # pad gap when fully closed
+base: {size: [0.03, 0.035, 0.03], mass: 0.35}          # half sizes (m), kg
+finger: {length: 0.06, thickness: 0.012, width: 0.025, mass: 0.05}
+tcp_along_finger: 0.6    # TCP this far along the finger from its root
+joint: {armature: 0.01, damping: 1.0}
+actuator: {kp: 3000.0, kv: 20.0, force_limit: 100.0, speed: 0.15}
+pads:
+  friction: [1.0, 0.02, 0.001]
+  condim: 4
+  solref: [0.01, 1.0]
+  solimp: [0.95, 0.99, 0.001, 0.5, 2]
+grasp: {min_width: 0.005}
+native: {open: 1.0, closed: 0.0}
+wrist_camera: {source: robot, name: wrist}

@@ -1,0 +1,19 @@
+Fast Twin
+Copyright 2026 the Fast Twin authors. Licensed under the Apache License 2.0.
+
+This product includes / reads third-party material:
+
+* Real2Sim2Real (https://github.com/aasthaverma27/real2sim2real), Apache-2.0.
+  Scenes, object meshes and properties, G1 model with CAD camera rig, camera
+  calibrations and spawn/layout configs are READ from a local checkout (not
+  modified, not redistributed). fast_twin/layout.py is a port of
+  scripts/realsim/randomize_plate_basket.py (same random draw sequence).
+  Checkout used for development: 1cf3f54b8fea524b9c1eebc585bfb0f3e60ace66.
+
+* Unitree Robotics unitree_ros (https://github.com/unitreerobotics/unitree_ros),
+  BSD-3-Clause, Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD.
+  Dex1-1 meshes in assets/grippers/dex1_1/meshes/ and the Dex1-1 kinematic and
+  inertial parameters in configs/grippers/dex1_1.yaml come from
+  robots/g1_description/g1_29dof_mode_15_with_dex1_1.urdf and
+  robots/dexterous_hand_description/dex1_1/ (commit 157ff950351e5f535e03c5d85a16b7d594b3dbcc).
+  Licence text: assets/grippers/dex1_1/LICENSE.unitree_ros

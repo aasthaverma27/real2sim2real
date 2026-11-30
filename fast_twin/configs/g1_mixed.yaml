@@ -1,0 +1,4 @@
+# Mixed: Dex1-1 on the left arm, Dex3-1 on the right. Native layout: interleaved
+# [L arm 7, L gripper 1, R arm 7, R hand 7] = 22-D.
+extends: g1_dex1.yaml
+grippers: {left: grippers/dex1_1.yaml, right: grippers/dex3.yaml}

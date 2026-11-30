@@ -1,0 +1,3 @@
+# G1 + the generic parallel-gripper template on both arms.
+extends: g1_dex1.yaml
+grippers: {left: grippers/parallel_generic.yaml, right: grippers/parallel_generic.yaml}

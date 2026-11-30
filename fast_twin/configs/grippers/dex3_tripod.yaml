@@ -1,0 +1,23 @@
+# Unitree Dex3-1 'tripod' grip: thumb against index + middle (owner, 2026-11-29: compare with the pinch).
+# Fitted by dev/tripod_fit.py: touch = thumb pad within 6 mm of both finger pads (fingers flexed alike), open = widest
+# gap (118 mm) with the contact midpoint fixed, closed = 30% past touch (squeeze). Left = mirror of right.
+type: dex3
+hands:
+  left:
+    joints: [thumb_0, thumb_1, thumb_2, middle_0, middle_1, index_0, index_1]
+    open: [0.0084, -0.6421, 1.0881, -0.241, -0.9398, -0.241, -0.9398]
+    closed: [0.0084, 0.3473, 1.745, -1.571, -0.2125, -1.571, -0.2125]
+    touch: [0.0084, 0.119, 1.6907, -1.4592, -0.3803, -1.4592, -0.3803]
+  right:
+    joints: [thumb_0, thumb_1, thumb_2, index_0, index_1, middle_0, middle_1]
+    open: [0.0084, 0.6421, -1.0881, 0.241, 0.9398, 0.241, 0.9398]
+    closed: [0.0084, -0.3473, -1.745, 1.571, 0.2125, 1.571, 0.2125]
+    touch: [0.0084, -0.119, -1.6907, 1.4592, 0.3803, 1.4592, 0.3803]
+actuator: {kp: 2.0, kv: 0.1, speed: 6.0}
+tcp:
+  left: {pos: [0.112, -0.0574, -0.0002], x: [0.3697, -0.9291, -0.0035], y: [0.9291, 0.3697, 0.001]}
+  right: {pos: [0.112, 0.0574, -0.0002], x: [0.3697, 0.9291, -0.0035], y: [0.9291, -0.3697, 0.001]}
+pads: [[thumb_1, thumb_2], [index_0, index_1, middle_0, middle_1]]
+pad_contact: {condim: 4, friction: [1.0, 0.005, 0.0001]}
+grasp: {min_width: 0.0}
+wrist_camera: {source: robot, name: wrist}

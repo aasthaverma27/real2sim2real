@@ -1,0 +1,21 @@
+# Unitree Dex3-1: the hand already in Real2Sim2Real's G1 model (kept unchanged).
+type: dex3
+# Joint order = MJCF order of each hand (thumb first), as in R2S2R's 43-D state.
+hands:
+  left:
+    joints: [thumb_0, thumb_1, thumb_2, middle_0, middle_1, index_0, index_1]
+    open:   [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    closed: [0.0, 0.73, 1.22, -1.1, -1.22, -1.1, -1.22]       # 70% of range
+  right:
+    joints: [thumb_0, thumb_1, thumb_2, index_0, index_1, middle_0, middle_1]
+    open:   [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    closed: [0.0, -0.73, -1.22, 1.1, 1.22, 1.1, 1.22]
+# R2S2R configs/robots/g1_cad.yaml: hand_kp 2.0, hand_kd 0.1
+actuator: {kp: 2.0, kv: 0.1, speed: 6.0}          # speed: setpoint slew, rad/s
+# TCP in <arm>_wrist_yaw_link: between thumb tip and finger tips when closing.
+# x = approach (palm normal), y = closing axis (thumb -> fingers).
+tcp:
+  left:  {pos: [0.115, -0.045, 0.0], x: [0, -1, 0], y: [1, 0, 0]}
+  right: {pos: [0.115, 0.045, 0.0],  x: [0, 1, 0],  y: [1, 0, 0]}
+grasp: {min_width: 0.0}
+wrist_camera: {source: robot, name: wrist}

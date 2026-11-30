@@ -1,0 +1,3 @@
+# Default robot/grippers in the new_env scene (round table, apple, basket).
+extends: g1_dex1.yaml
+scene: scenes/new_env.yaml

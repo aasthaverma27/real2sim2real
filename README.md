@@ -22,6 +22,11 @@
 </tr>
 </table>
 
+<a href="assets/media/real2sim2real_overview.mp4"><img src="assets/media/real2sim2real_overview_poster.jpg" width="760" alt="Real2Sim2Real overview video"></a>
+
+<sub><b>Overview (1:46)</b>: phone video → digital twin → sim demos → π0.5 + DSRL (RL that steers the VLA's diffusion noise, VLA frozen) → real robot.
+Success: sim 45% → 74% (100 held-out episodes), real 55% → 70% (mango, ~50 trials each).</sub>
+
 </div>
 
 Real2Sim2Real turns a phone video of a room into a metric, photoreal MuJoCo
@@ -39,6 +44,8 @@ The simulator is built to close the two gaps a visuomotor policy can see.
 
 ## News
 
+- **2026-12**: Added a [1:46 overview video](assets/media/real2sim2real_overview.mp4) of the
+  full pipeline, including DSRL on top of π0.5 in sim and on the real robot.
 - **2026-10**: Released the `new_table_env` fruit scene, the π0.5 fine-tuning
   and deployment code, and the
   [`pi05-g1-fruit-v2`](https://huggingface.co/aasthaverma27/pi05-g1-fruit-v2)

@@ -11,8 +11,11 @@
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-pi05--g1--fruit--v2-yellow)](https://huggingface.co/aasthaverma27/pi05-g1-fruit-v2)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-<sub><b>Overview (1:46)</b>: phone video → digital twin → sim demos → π0.5 + DSRL (RL that steers the VLA's diffusion noise, VLA frozen) → real robot.
-Success: sim 45% → 74% (100 held-out episodes), real 55% → 70% (mango, ~50 trials each).</sub>
+<a href="https://github.com/aasthaverma27/real2sim2real/raw/main/assets/media/real2sim2real_overview.mp4"><img src="assets/media/real2sim2real_overview_teaser.gif" width="760" alt="Real2Sim2Real overview"></a>
+
+<sub><b>Overview</b>: phone video → digital twin → sim demos → π0.5 + DSRL (RL that steers the VLA's diffusion noise, VLA frozen) → real robot.
+Success: sim 45% → 74% (100 held-out episodes), real 55% → 70% (mango, ~50 trials each).
+Click the clip for the full 1:46 video (MP4).</sub>
 
 </div>
 
@@ -31,7 +34,7 @@ The simulator is built to close the two gaps a visuomotor policy can see.
 
 ## News
 
-- **2026-12**: Added a [1:46 overview video](assets/media/real2sim2real_overview.mp4) of the
+- **2026-12**: Added a [1:46 overview video](https://github.com/aasthaverma27/real2sim2real/raw/main/assets/media/real2sim2real_overview.mp4) of the
   full pipeline, including DSRL on top of π0.5 in sim and on the real robot.
 - **2026-10**: Released the `new_table_env` fruit scene, the π0.5 fine-tuning
   and deployment code, and the

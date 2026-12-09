@@ -11,8 +11,6 @@
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-pi05--g1--fruit--v2-yellow)](https://huggingface.co/aasthaverma27/pi05-g1-fruit-v2)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-<a href="assets/media/real2sim2real_overview.mp4"><img src="assets/media/real2sim2real_overview_poster.jpg" width="760" alt="Real2Sim2Real overview video"></a>
-
 <sub><b>Overview (1:46)</b>: phone video → digital twin → sim demos → π0.5 + DSRL (RL that steers the VLA's diffusion noise, VLA frozen) → real robot.
 Success: sim 45% → 74% (100 held-out episodes), real 55% → 70% (mango, ~50 trials each).</sub>
 
